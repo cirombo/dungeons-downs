@@ -1,0 +1,869 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FICHA DE PERSONAJE!!!</title>
+
+<style>
+:root {
+  --pink:#ff00a8;
+  --lime:#b6ff00;
+  --blue:#00d9ff;
+}
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  color:#111;
+  font-family:"Comic Sans MS","Comic Sans",cursive;
+  background-color:white;
+  background-image:
+    radial-gradient(#ff00a8 1.2px,transparent 1.2px),
+    radial-gradient(#00d9ff 1px,transparent 1px);
+  background-size:19px 19px,31px 31px;
+  background-position:0 0,8px 11px;
+}
+
+.wrap {
+  width:min(100% - 24px,1120px);
+  margin:20px auto;
+}
+
+header {
+  background:var(--lime);
+  border:5px dashed red;
+  padding:15px;
+  text-align:center;
+  transform:rotate(-.5deg);
+  box-shadow:8px 8px 0 #111;
+  margin-bottom:22px;
+}
+
+h1 {
+  margin:0;
+  font-size:clamp(2rem,6vw,4rem);
+  color:#f000a8;
+  text-shadow:3px 3px #00eaff,-2px -2px white;
+}
+
+header p {
+  margin:8px 0 0;
+  font-weight:bold;
+}
+
+.sticker {
+  display:inline-block;
+  background:#ff5d00;
+  color:white;
+  padding:5px 12px;
+  transform:rotate(3deg);
+  border:3px solid black;
+  font-weight:bold;
+}
+
+.panel {
+  background:white;
+  border:4px solid #111;
+  box-shadow:7px 7px 0 var(--pink);
+  padding:16px;
+  margin:18px 0;
+}
+
+.panel h2 {
+  margin:0 0 12px;
+  color:#e600a9;
+  text-decoration:underline wavy #00bfff;
+  font-size:1.7rem;
+}
+
+label {
+  display:block;
+  font-weight:bold;
+  margin:8px 0 4px;
+}
+
+input,textarea,select {
+  width:100%;
+  min-width:0;
+  padding:10px;
+  border:3px solid #111;
+  background:#f5ffad;
+  font:bold 1rem "Comic Sans MS",cursive;
+  border-radius:0;
+}
+
+textarea {
+  min-height:90px;
+  resize:vertical;
+}
+
+input:focus,textarea:focus,select:focus {
+  outline:3px dashed var(--pink);
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.identity {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 210px;
+  gap:16px;
+}
+
+.photo-box {
+  border:4px dotted #00a9d6;
+  background:#eaffff;
+  padding:10px;
+  text-align:center;
+  min-width:0;
+}
+
+#photoPreview {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  background:#ddd;
+  border:3px solid black;
+  display:block;
+  margin:8px 0;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+
+.stat {
+  border:3px dashed #6b00b8;
+  padding:12px 8px;
+  background:#f7eaff;
+  text-align:center;
+  min-width:0;
+}
+
+.stat strong {
+  display:block;
+  font-size:1.1rem;
+}
+
+.pips {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:5px;
+  margin:12px auto;
+  max-width:260px;
+}
+
+.pip {
+  width:22px;
+  height:22px;
+  min-width:22px;
+  padding:0;
+  border:2px solid #111;
+  background:white;
+  box-shadow:none;
+  touch-action:manipulation;
+}
+
+.pip.filled {
+  background:#ff00a8;
+}
+
+.pip:disabled {
+  opacity:1;
+  cursor:default;
+}
+
+.stat-mod {
+  font-weight:bold;
+  color:#7300a8;
+}
+
+.points {
+  font-size:1.2rem;
+  font-weight:bold;
+  background:#111;
+  color:var(--lime);
+  padding:9px 12px;
+  display:inline-block;
+  margin-bottom:12px;
+}
+
+.buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+}
+
+button {
+  border:3px solid #111;
+  padding:11px 16px;
+  font:bold 1rem "Comic Sans MS",cursive;
+  background:#ffea00;
+  cursor:pointer;
+  box-shadow:4px 4px 0 #111;
+  touch-action:manipulation;
+}
+
+button:hover {
+  transform:translate(-2px,-2px);
+  box-shadow:6px 6px 0 #111;
+}
+
+button:active {
+  transform:translate(2px,2px);
+  box-shadow:1px 1px 0 #111;
+}
+
+button:disabled {
+  opacity:.6;
+  cursor:default;
+}
+
+.primary { background:#00f0c8; }
+.danger { background:#ff7777; }
+
+#status {
+  min-height:1.4em;
+  font-weight:bold;
+  color:#006b3c;
+}
+
+.game {
+  background:#caff00;
+  border:5px ridge #ff00a8;
+  padding:15px;
+  text-align:center;
+  overflow:hidden;
+}
+
+.game h2 {
+  color:#ff008c;
+  font-size:2rem;
+  text-shadow:2px 2px white;
+}
+
+#score {
+  font-size:2.2rem;
+  font-weight:bold;
+  color:#1900ff;
+}
+
+#arena {
+  position:relative;
+  height:230px;
+  border:5px dotted #111;
+  background:repeating-linear-gradient(
+    45deg,#fff 0 12px,#dffcff 12px 24px
+  );
+  overflow:hidden;
+  touch-action:manipulation;
+}
+
+#bonk {
+  position:absolute;
+  left:44%;
+  top:40%;
+  font-size:2.6rem;
+  padding:5px 9px;
+  background:#ffec00;
+  border:3px solid #111;
+  box-shadow:3px 3px #f0a;
+}
+
+#win {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:#ff00a8ee;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+
+#win .prize {
+  width:min(100%,600px);
+  background:#fff900;
+  border:10px ridge #00d9ff;
+  padding:30px 20px;
+  text-align:center;
+  box-shadow:0 0 0 8px #111;
+  transform:rotate(-2deg);
+}
+
+#win h2 {
+  font-size:clamp(2.5rem,9vw,6rem);
+  margin:0;
+  color:#f000a8;
+  text-shadow:4px 4px #00eaff;
+  text-decoration:none;
+}
+
+#win p { font-size:1.3rem; }
+
+footer {
+  text-align:center;
+  padding:20px;
+  font-weight:bold;
+}
+
+/* CELU */
+@media(max-width:700px) {
+  .wrap {
+    width:calc(100% - 16px);
+    margin:12px auto;
+  }
+
+  .identity {
+    grid-template-columns:1fr;
+  }
+
+  .photo-box {
+    max-width:100%;
+  }
+
+  #photoPreview {
+    max-width:300px;
+    margin:8px auto;
+  }
+
+  .stats {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .grid {
+    grid-template-columns:1fr;
+  }
+
+  .buttons {
+    display:grid;
+    grid-template-columns:1fr;
+  }
+
+  .buttons button {
+    width:100%;
+    min-height:48px;
+  }
+
+  .panel {
+    padding:12px;
+    margin:14px 0;
+  }
+
+  #arena {
+    height:200px;
+  }
+}
+
+@media(max-width:360px) {
+  .stats {
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+  <span class="sticker">EDISION DEFINITIBA (CREO)</span>
+  <h1>FICHA DE PERSONAJE!!!!</h1>
+  <p>La ficha oficial de gente poco confiable</p>
+</header>
+
+<form id="sheetForm">
+
+<section class="panel">
+  <h2>DATOS DEL SOSPECHOSO</h2>
+
+  <div class="identity">
+    <div class="grid">
+
+      <div>
+        <label for="name">NOMBRE</label>
+        <input id="name" placeholder="Ej: El Pepe" required>
+      </div>
+
+      <div>
+        <label for="age">EDÁ</label>
+        <input id="age" type="number" min="0" max="999" placeholder="67">
+      </div>
+
+      <div>
+        <label for="race">RASA</label>
+        <input id="race" placeholder="Humano, elfo, papa">
+      </div>
+
+      <div>
+        <label for="occupation">OCUPASIÓN</label>
+        <input id="occupation" placeholder="Ladron de gallinas">
+      </div>
+
+      <div>
+        <label for="role">ROL / CLASE</label>
+        <select id="role">
+          <option value="">-- elegi tu destino --</option>
+          <option>Barbaro</option>
+          <option>Bardo</option>
+          <option>Brujo</option>
+          <option>Clerigo</option>
+          <option>Druida</option>
+          <option>Explorador</option>
+          <option>Guerrero</option>
+          <option>Hechizero</option>
+          <option>Mago</option>
+          <option>Monje</option>
+          <option>Paladin</option>
+          <option>Picaro</option>
+          <option>Otra cosa</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="level">NIVÉL</label>
+        <input id="level" value="1" readonly>
+      </div>
+
+    </div>
+
+    <div class="photo-box">
+      <label for="photo">FOTO DEL BICHO</label>
+
+      <img id="photoPreview"
+        alt="Vista previa de la foto"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='190'%3E%3Crect width='100%25' height='100%25' fill='%23ddd'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='18' fill='%23555'%3ESIN FOTO :(%3C/text%3E%3C/svg%3E">
+
+      <input id="photo" type="file" accept="image/*">
+      <small>Subi una fotito</small>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>ISTORIA</h2>
+
+  <div class="grid">
+    <div>
+      <label for="personality">PERSONALIDÁ</label>
+      <textarea id="personality" placeholder="Como es este especimen?"></textarea>
+    </div>
+
+    <div>
+      <label for="lore">ISTORIA</label>
+      <textarea id="lore" placeholder="Nacio, hizo cosas, y ahora esta aca..."></textarea>
+    </div>
+  </div>
+
+  <label for="special">HABILIDAD ESPECIAL</label>
+  <textarea id="special" placeholder="Poderes, talentos, traumas o saber abrir latas..."></textarea>
+
+  <label for="notes">NOTAS / EQUIPO</label>
+  <textarea id="notes" placeholder="Espada, 3 monedas, una deuda con el fisco..."></textarea>
+</section>
+
+<section class="panel">
+  <h2>STATS</h2>
+
+  <div class="points">
+    PUNTOS PARA REPARTIR: <span id="pointsLeft">5</span> / 5
+  </div>
+
+  <div class="stats">
+
+    <div class="stat">
+      <strong>FUERZA</strong>
+      <div class="pips" data-stat="str"></div>
+      <small>Mod: <span class="stat-mod" id="strMod">-5</span></small>
+    </div>
+
+    <div class="stat">
+      <strong>DESTREZA</strong>
+      <div class="pips" data-stat="dex"></div>
+      <small>Mod: <span class="stat-mod" id="dexMod">-5</span></small>
+    </div>
+
+    <div class="stat">
+      <strong>CONSTITUSIÓN</strong>
+      <div class="pips" data-stat="con"></div>
+      <small>Mod: <span class="stat-mod" id="conMod">-5</span></small>
+    </div>
+
+    <div class="stat">
+      <strong>INTELIGENSIA</strong>
+      <div class="pips" data-stat="int"></div>
+      <small>Mod: <span class="stat-mod" id="intMod">-5</span></small>
+    </div>
+
+    <div class="stat">
+      <strong>SABIDURIA</strong>
+      <div class="pips" data-stat="wis"></div>
+      <small>Mod: <span class="stat-mod" id="wisMod">-5</span></small>
+    </div>
+
+    <div class="stat">
+      <strong>CARISMA</strong>
+      <div class="pips" data-stat="cha"></div>
+      <small>Mod: <span class="stat-mod" id="chaMod">-5</span></small>
+    </div>
+
+  </div>
+</section>
+
+<section class="panel">
+  <h2>GUARDAR FICHA</h2>
+
+  <div class="buttons">
+    <button class="primary" type="button" id="downloadBtn">
+      DESCARGAR FICHA .JSON
+    </button>
+
+    <button type="button" id="loadBtn">
+      CARGAR FICHA JSON
+    </button>
+
+    <button type="button" id="resetBtn" class="danger">
+      BORRAR TODO (NOOO)
+    </button>
+
+    <input id="jsonFile" type="file" accept=".json,application/json" hidden>
+  </div>
+
+  <p id="status" role="status"></p>
+</section>
+
+</form>
+
+<section class="panel game">
+  <h2>MINIJUEGO: ATRAPÁ EL QUESO</h2>
+  <p>HACE CLICK EN EL QUESO. LLEGÁ A 100 PARA UN PREMIO!!!!</p>
+
+  <div>PUNTOS: <span id="score">0</span> / 100</div>
+
+  <div id="arena">
+    <button id="bonk" type="button" aria-label="atrapar queso">🧀</button>
+  </div>
+
+  <p id="gameMsg">Dale, dale. No te distraigas.</p>
+</section>
+
+<footer>
+  echo con paint y dos neuronas. © nose
+</footer>
+
+</div>
+
+<div id="win" role="dialog" aria-modal="true" aria-label="Premio">
+  <div class="prize">
+    <div style="font-size:3rem">🏆🌈🏆</div>
+    <h2>YOU'RE GAY</h2>
+    <p>FELISIDADES!!!! ESTE ES TU PREMIO!!!!</p>
+    <div style="font-size:2.5rem">✨🦄✨🎉✨</div>
+    <button type="button" id="closeWin">ACEPTAR MI DESTINO</button>
+  </div>
+</div>
+
+<script>
+(() => {
+
+  const statIds = ['str','dex','con','int','wis','cha'];
+
+  // Todos arrancan en 0
+  const stats = {
+    str:0,
+    dex:0,
+    con:0,
+    int:0,
+    wis:0,
+    cha:0
+  };
+
+  const $ = id => document.getElementById(id);
+  let photoData = '';
+
+  const emptyPhoto = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='190'%3E%3Crect width='100%25' height='100%25' fill='%23ddd'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='18' fill='%23555'%3ESIN FOTO :(%3C/text%3E%3C/svg%3E";
+
+  function modifier(score) {
+    return Math.floor((score - 10) / 2);
+  }
+
+  function signed(n) {
+    return n > 0 ? '+' + n : String(n);
+  }
+
+  function renderStats() {
+
+    const used = statIds.reduce((sum,id) => sum + stats[id],0);
+
+    statIds.forEach(id => {
+
+      const holder = document.querySelector('[data-stat="' + id + '"]');
+      holder.innerHTML = '';
+
+      for(let i = 1; i <= 10; i++) {
+
+        const pip = document.createElement('button');
+        pip.type = 'button';
+
+        pip.className = 'pip' + (i <= stats[id] ? ' filled' : '');
+
+        pip.setAttribute('aria-label',id + ' ' + i + ' de 10');
+
+        pip.title = i <= stats[id]
+          ? 'Sacar un punto'
+          : 'Poner un punto';
+
+        // Solo se puede tocar el siguiente cuadradito vacio
+        // o el ultimo cuadradito lleno.
+        pip.disabled =
+          (i > stats[id] && (used >= 5 || i !== stats[id] + 1)) ||
+          (i <= stats[id] && i !== stats[id]);
+
+        pip.addEventListener('click',() => {
+
+          if(i === stats[id] + 1 && used < 5) {
+            stats[id]++;
+          }
+          else if(i === stats[id] && stats[id] > 0) {
+            stats[id]--;
+          }
+
+          renderStats();
+        });
+
+        holder.appendChild(pip);
+      }
+
+      $(id + 'Mod').textContent = signed(modifier(stats[id]));
+
+    });
+
+    $('pointsLeft').textContent = 5 - used;
+
+    $('downloadBtn').disabled = used !== 5;
+  }
+
+  // FOTO
+  $('photo').addEventListener('change',event => {
+
+    const file = event.target.files && event.target.files[0];
+    if(!file) return;
+
+    if(!file.type.startsWith('image/')) {
+      $('status').textContent = 'Eso no parece una imagen, maestro.';
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      photoData = reader.result;
+      $('photoPreview').src = photoData;
+    };
+
+    reader.readAsDataURL(file);
+  });
+
+  // RECOLECTAR FICHA
+  function collect() {
+
+    const fields = [
+      'name','age','race','occupation','role','level',
+      'personality','lore','special','notes'
+    ];
+
+    const data = {
+      format:'ficha-dnd-downs',
+      version:1,
+      savedAt:new Date().toISOString(),
+      character:{}
+    };
+
+    fields.forEach(id => {
+      data.character[id] = $(id).value;
+    });
+
+    data.character.photo = photoData;
+    data.character.stats = {};
+
+    statIds.forEach(id => {
+      data.character.stats[id] = stats[id];
+    });
+
+    return data;
+  }
+
+  // DESCARGAR JSON
+  $('downloadBtn').addEventListener('click',() => {
+
+    const data = collect();
+
+    const blob = new Blob(
+      [JSON.stringify(data,null,2)],
+      {type:'application/json'}
+    );
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+
+    const safeName = (data.character.name || 'personaje')
+      .trim()
+      .replace(/[^a-z0-9_-]+/gi,'_')
+      .replace(/^_+|_+$/g,'') || 'personaje';
+
+    a.href = url;
+    a.download = safeName + '_ficha.json';
+    a.click();
+
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+
+    $('status').textContent = 'Ficha descargada. Mandásela al DM.';
+  });
+
+  // CARGAR JSON
+  $('loadBtn').addEventListener('click',() => {
+    $('jsonFile').click();
+  });
+
+  $('jsonFile').addEventListener('change',event => {
+
+    const file = event.target.files && event.target.files[0];
+    if(!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+
+      try {
+
+        const parsed = JSON.parse(reader.result);
+        const c = parsed.character || parsed;
+
+        [
+          'name','age','race','occupation','role','level',
+          'personality','lore','special','notes'
+        ].forEach(id => {
+          if(c[id] !== undefined) {
+            $(id).value = c[id];
+          }
+        });
+
+        statIds.forEach(id => {
+
+          if(c.stats && c.stats[id] !== undefined) {
+            const value = Number(c.stats[id]);
+
+            stats[id] = Number.isFinite(value)
+              ? Math.max(0,Math.min(10,Math.round(value)))
+              : 0;
+          }
+          else {
+            stats[id] = 0;
+          }
+
+        });
+
+        photoData = typeof c.photo === 'string' ? c.photo : '';
+
+        $('photoPreview').src = photoData || emptyPhoto;
+
+        renderStats();
+
+        const total = statIds.reduce((s,id) => s + stats[id],0);
+
+        $('status').textContent = total === 5
+          ? 'Ficha cargada. Pegale una mirada.'
+          : 'Ficha cargada, pero los stats no suman 5 puntos.';
+
+      }
+      catch(e) {
+        $('status').textContent = 'ERROR: ese JSON esta mas roto que el reino.';
+      }
+
+      event.target.value = '';
+    };
+
+    reader.readAsText(file);
+  });
+
+  // BORRAR TODO
+  $('resetBtn').addEventListener('click',() => {
+
+    if(!confirm('Seguro que queres borrar TODO?')) return;
+
+    $('sheetForm').reset();
+
+    statIds.forEach(id => stats[id] = 0);
+
+    photoData = '';
+    $('photoPreview').src = emptyPhoto;
+
+    $('status').textContent = 'Todo borrado. Que tragedia.';
+
+    renderStats();
+  });
+
+  renderStats();
+
+  // MINIJUEGO DEL QUESO
+  let score = 0;
+
+  const arena = $('arena');
+  const cheese = $('bonk');
+
+  cheese.addEventListener('click',() => {
+
+    if(score >= 100) return;
+
+    score++;
+
+    $('score').textContent = score;
+
+    cheese.style.left =
+      Math.random() * Math.max(0,arena.clientWidth - cheese.offsetWidth) + 'px';
+
+    cheese.style.top =
+      Math.random() * Math.max(0,arena.clientHeight - cheese.offsetHeight) + 'px';
+
+    cheese.style.transform =
+      'rotate(' + (Math.random()*50-25) + 'deg) scale(' + (0.7 + Math.random()*0.8) + ')';
+
+    $('gameMsg').textContent = [
+      'QUESO!!!!',
+      'NYOM',
+      'NO SE ESCAPA',
+      'MAS QUESO',
+      'QUE HACES CON TU VIDA'
+    ][Math.floor(Math.random()*5)];
+
+    if(score === 100) {
+      $('gameMsg').textContent = 'LO LOGRASTE. EL PREMIO TE ESPERA...';
+      $('win').style.display = 'flex';
+    }
+
+  });
+
+  $('closeWin').addEventListener('click',() => {
+    $('win').style.display = 'none';
+  });
+
+  $('win').addEventListener('click',e => {
+    if(e.target === $('win')) {
+      $('win').style.display = 'none';
+    }
+  });
+
+})();
+</script>
+
+</body>
+</html>
